@@ -330,12 +330,13 @@ const server = Bun.serve({
       }
     }
 
-    // POST /api/haiku/summarize - Proxy for Haiku summarization (reads API key from ~/.claude/.env)
+    // POST /api/haiku/summarize - Proxy for Haiku summarization (reads API key from ${PAI_DIR}/.env)
     if (url.pathname === '/api/haiku/summarize' && req.method === 'POST') {
       try {
-        // Load .env from ~/.claude/.env
+        // Load .env from ${PAI_DIR}/.env
         const homeDir = process.env.HOME || '';
-        const envPath = `${homeDir}/.claude/.env`;
+        const paiDir = process.env.PAI_DIR || `${homeDir}/.claude`;
+        const envPath = `${paiDir}/.env`;
 
         let apiKey = '';
         try {
@@ -351,7 +352,7 @@ const server = Bun.serve({
         if (!apiKey) {
           return new Response(JSON.stringify({
             success: false,
-            error: 'ANTHROPIC_API_KEY not configured in ~/.claude/.env'
+            error: 'ANTHROPIC_API_KEY not configured in ${PAI_DIR}/.env'
           }), {
             status: 500,
             headers: { ...headers, 'Content-Type': 'application/json' }

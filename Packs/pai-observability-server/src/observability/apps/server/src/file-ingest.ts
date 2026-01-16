@@ -33,26 +33,8 @@ const agentSessions = new Map<string, string>();
 // Todo tracking per session (session_id -> current todos)
 const sessionTodos = new Map<string, any[]>();
 
-// Projects directory path - dynamically find the user's projects folder
-function getProjectsDir(): string {
-  const projectsBase = join(homedir(), '.claude', 'projects');
-  if (!existsSync(projectsBase)) {
-    return projectsBase;
-  }
-  // Find the most recently modified project directory
-  const dirs = readdirSync(projectsBase)
-    .filter(d => statSync(join(projectsBase, d)).isDirectory())
-    .map(d => ({
-      name: d,
-      path: join(projectsBase, d),
-      mtime: statSync(join(projectsBase, d)).mtime.getTime()
-    }))
-    .sort((a, b) => b.mtime - a.mtime);
-
-  return dirs.length > 0 ? dirs[0].path : projectsBase;
-}
-
-const PROJECTS_DIR = getProjectsDir();
+// Projects directory path - dynamically constructed from username
+const PROJECTS_DIR = join(homedir(), '.claude', 'projects', `-Users-${process.env.USER || 'user'}--claude`);
 
 /**
  * Get the most recently modified JSONL files in projects/
@@ -327,7 +309,7 @@ function enrichEventWithAgentName(event: HookEvent): HookEvent {
   }
 
   // Default to DA name for main agent sessions (from settings.json env)
-  const mainAgentName = process.env.DA || 'Kai';
+  const mainAgentName = process.env.DA || 'PAI';
 
   // If source_app is set to a sub-agent type (not the main agent), respect it
   const subAgentTypes = ['artist', 'intern', 'engineer', 'pentester', 'architect', 'designer', 'qatester', 'researcher'];
@@ -456,7 +438,7 @@ function watchProjectsDirectory(): void {
  */
 export function startFileIngestion(callback?: (events: HookEvent[]) => void): void {
   console.log('🚀 Starting projects-based event streaming (in-memory only)');
-  console.log(`📂 Reading from ${PROJECTS_DIR}`);
+  console.log(`📂 Reading from ${PROJECTS_DIR}/`);
 
   // Set the callback for event notifications
   if (callback) {
