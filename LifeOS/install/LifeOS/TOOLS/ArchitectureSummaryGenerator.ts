@@ -20,7 +20,7 @@ import * as path from "path";
 // ============================================================================
 
 const HOME = process.env.HOME!;
-const LIFEOS_DIR = process.env.LIFEOS_DIR || path.join(HOME, ".claude", "LifeOS");
+const LIFEOS_DIR = process.env.LIFEOS_DIR || path.join(HOME, ".claude", "LIFEOS");
 const ARCH_SOURCE = path.join(LIFEOS_DIR, "DOCUMENTATION", "LifeosSystemArchitecture.md");
 const SUMMARY_OUTPUT = path.join(LIFEOS_DIR, "DOCUMENTATION", "ARCHITECTURE_SUMMARY.md");
 const ALGORITHM_DIR = path.join(LIFEOS_DIR, "ALGORITHM");
@@ -314,7 +314,7 @@ function generate(): string {
     "",
     "- Full architecture: `LIFEOS/DOCUMENTATION/LifeosSystemArchitecture.md`",
     `- Algorithm spec: \`LIFEOS/ALGORITHM/v${algorithmVersion}.md\``,
-    "- ISA format: `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md`",
+    "- ISA format: `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md`",
     "- Config system: `LIFEOS/DOCUMENTATION/Config/ConfigSystem.md`",
     "",
   ];

@@ -285,7 +285,7 @@ The canonical template, schema, and write logic now live in the **ISA skill** at
 
 Frontmatter (unchanged across versions): `task`, `slug`, `effort`, `phase`, `progress`, `mode`, `started`, `updated`.
 
-Full ISA format spec: `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md`. ISA skill: `skills/ISA/SKILL.md`.
+Full ISA format spec: `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md`. ISA skill: `skills/ISA/SKILL.md`.
 
 ---
 
@@ -313,7 +313,7 @@ The Verification Doctrine is the bridge between "ran the code" and "trusted the 
 | `LIFEOS/ALGORITHM/mode-detection.md` | Mode and parameter detection logic |
 | `LIFEOS/ALGORITHM/ideate-loop.md` | Ideate mode overlay (evolutionary ideation) |
 | `LIFEOS/ALGORITHM/optimize-loop.md` | Optimize mode overlay (metric/eval optimization) |
-| `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md` | ISA format specification |
+| `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md` | ISA format specification |
 | `skills/ISA/SKILL.md` | ISA skill — canonical template + six workflows |
 | `hooks/PromptProcessing.hook.ts` | UserPromptSubmit hook that decides MODE/TIER and writes the Mode-Selection Floor |
 | `hooks/lib/isa-utils.ts` | Phase-tracking and ISA merge utilities |
@@ -406,4 +406,4 @@ When the trigger fires, this section is removed and a `## Clarify Primitive` sec
 
 ---
 
-*Full execution spec: `LIFEOS/ALGORITHM/v6.19.0.md` (or `LIFEOS/ALGORITHM/LATEST`) | ISA format: `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md` | ISA skill: `skills/ISA/SKILL.md`*
+*Full execution spec: `LIFEOS/ALGORITHM/v6.19.0.md` (or `LIFEOS/ALGORITHM/LATEST`) | ISA format: `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md` | ISA skill: `skills/ISA/SKILL.md`*

@@ -19,20 +19,20 @@ import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
 const HOME = process.env.HOME || "";
-const LIFEOS_DIR = process.env.LIFEOS_DIR || join(HOME, ".claude", "LifeOS");
+const LIFEOS_DIR = process.env.LIFEOS_DIR || join(HOME, ".claude", "LIFEOS");
 const PULSE_STATE = join(LIFEOS_DIR, "PULSE", "state", "state.json");
 const PULSE_TOML = join(LIFEOS_DIR, "PULSE", "PULSE.toml");
 
 // Jobs we specifically monitor — the Current→Ideal pipeline ones.
 const WATCHED_JOBS = [
-  "monitor-band-tours",
-  "monitor-author-tours",
-  "monitor-meetups-ai-sec",
-  "monitor-toofless",
-  "monitor-amazon-orders",
-  "monitor-bills",
-  "monitor-civic-permits",
-  "monitor-civic-council",
+  "monitor-example-a",
+  "monitor-example-b",
+  "monitor-example-c",
+  "monitor-example-d",
+  "monitor-example-e",
+  "monitor-example-h",
+  "monitor-example-f",
+  "monitor-example-g",
   "apple-health-export-ingest",
   "compute-gap",
   "lifelog-digest",

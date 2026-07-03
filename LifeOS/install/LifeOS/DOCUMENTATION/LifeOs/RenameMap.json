@@ -35,7 +35,7 @@
     { "id": 1, "name": "docs-prose-branding", "scale": { "lines": 4566, "files": 572, "bare_word_lines": 1454 }, "verdict": "rename-now", "notes": "Generated files: edit source+generator, regenerate. RELEASE_TEMPLATES ripple to public repo at next shadow release — deliberate edits only." },
     { "id": 2, "name": "pulse-ui-display-strings", "scale": { "lines": 298, "files": 74 }, "verdict": "rename-now", "exceptions": ["PULSE/MenuBar/build/PAI Pulse.app bundle (codesign/launchd) -> at-cut", "pai-logo.png asset path -> at-cut"] },
     { "id": 3, "name": "filesystem-paths-dirs", "scale": { "lines": 3979, "files": 662 }, "verdict": "rename-at-cut", "breakage_points": ["~/.claude/LIFEOS/USER -> ~/.config/LIFEOS/USER symlink", "launchd com.lifeos.* WatchPaths/exec", "settings.json additionalDirectories + env block", "--append-system-prompt-file launcher path", "DerivedSync sha256 path-keyed state", "LIFEOS_StatusLine.sh", "USER/TELOS/LIFEOS_STATE.json readers (Pulse rings, statusline)"], "procedure": "one atomic op + compat symlink one release cycle; per-path probes as a migration ISA" },
-    { "id": 4, "name": "env-vars-config-keys", "scale": { "occurrences": 1341, "files": 311, "live_reads": { "LIFEOS_DIR": 76, "LIFEOS_CONFIG_DIR": 33 } }, "verdict": "rename-at-cut-with-shim", "procedure": "introduce new names, keep PAI_* read-fallbacks one release, then retire; install.sh included" },
+    { "id": 4, "name": "env-vars-config-keys", "scale": { "occurrences": 1341, "files": 311, "live_reads": { "LIFEOS_DIR": 76, "LIFEOS_CONFIG_DIR": 33 } }, "verdict": "rename-at-cut-with-shim", "procedure": "introduce new names, keep PAI_* read-fallbacks one release, then retire; LifeOS/install/install.sh included" },
     { "id": 5, "name": "code-identifiers", "scale": { "occurrences": 194, "files": 49 }, "verdict": "at-cut-or-never", "top": ["PaiConfig", "loadPaiConfig", "getPaiDir", "PAIEvent/usePAIEvents", "PAIAgentAdapter", "buildPaiContextBlock"] },
     { "id": 6, "name": "repo-remote-names", "scale": { "lines": 86, "files": 35 }, "verdict": "rename-at-cut-it-IS-the-cut", "procedure": "atomic GitHub rename (stars/clones redirect) -> same-day sweep of all 86 lines; work_repo.json attestation + private-remote URLs updated explicitly (redirects are not forever)" },
     { "id": 7, "name": "_LIFEOS-skill", "scale": { "occurrences": 235, "files": 99 }, "verdict": "rename-at-cut-via-CreateSkill", "notes": "same sweep as classes 3/4 so routing never points at a dead name; ud/ur/ut shortcuts included" },
@@ -43,7 +43,7 @@
   ],
   "cut_preconditions": [
     "LifeOS sensor loop (R3-R7) demonstrably running — rename lands as formality, not migration",
-    "In-flight forks reconciled or closed: .claude-fable v7, plugin packer (release dir renamed LIFEOS_RELEASES->LIFEOS_RELEASES 2026-06-18 per principal directive; stale gate-failing 7.0.0 staging removed; plugin delivery target = v6.0.0, NOT a 6->7 bump), staged 5.0.0/5.1.0 shadow releases",
+    "In-flight forks reconciled or closed: .claude-fable v7, skill-only shadow release (release root = LifeOS/ skill only, no full .claude/ clone and no root install.sh; installer is LifeOS/install/install.sh; delivery target = v6.0.0, NOT a 6->7 bump), staged 5.0.0/5.1.0 shadow releases",
     "All scrub gates (ShadowRelease G1-G14, sync-docs rules, DenyListCheck) updated to read THIS map programmatically",
     "Staging rehearsal via CLAUDE_CONFIG_DIR clone before touching the live tree",
     "Two-repo sync + symlink chain verified green after every stage",

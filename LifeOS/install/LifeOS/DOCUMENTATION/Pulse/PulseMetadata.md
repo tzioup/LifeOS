@@ -140,7 +140,7 @@ Multi-line expandable detail views shown on session click.
 
 ## Cross-references
 
-- ISA Format Spec: `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md`
+- ISA Format Spec: `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md`
 - Algorithm Modes: `LIFEOS/ALGORITHM/modes/README.md`
 - Pulse System overview: `LIFEOS/DOCUMENTATION/Pulse/PulseSystem.md`
 - DA subsystem (design): `LIFEOS/DOCUMENTATION/Pulse/DaSubsystem.md`

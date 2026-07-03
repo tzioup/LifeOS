@@ -109,7 +109,7 @@ E-level sets the tier; mode sets the execution pattern. Both can be set simultan
 - Pulse tab source of truth: `LIFEOS/PULSE/Observability/src/app/agents/page.tsx` lines 23-30
 - Dashboard components: `LIFEOS/PULSE/Observability/src/components/activity/{UnifiedWorkDashboard,OptimizeDashboard,LoopDashboard,NativeDashboard,NoveltyDashboard}.tsx`
 - Ladder page: `LIFEOS/PULSE/Observability/src/app/ladder/page.tsx`
-- Loop skill: `~/.claude/skills/loop/SKILL.md`
+- Loop skill: `~/.claude/skills/Loop/SKILL.md`
 - Ideate skill (router stub): `~/.claude/skills/Ideate/SKILL.md`
 - Parameter schema: `../parameter-schema.md`
 - Capabilities (thinking enumeration): `../capabilities.md`

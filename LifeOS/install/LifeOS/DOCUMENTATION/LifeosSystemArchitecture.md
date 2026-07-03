@@ -51,7 +51,7 @@ LifeOS targets **AS3** on the [LifeOS Maturity Model](https://example.com/blog/p
 
 **Canonical thesis:** `LIFEOS/DOCUMENTATION/LifeOs/LifeOsThesis.md` — read this first when any framing question comes up. This architecture doc describes *how* the OS is built; the thesis doc describes *what* the OS is for.
 
-**Version:** LifeOS 6.0.0 | Algorithm v6.18.0 | Memory v8.2
+**Version:** LifeOS 6.0.2 | Algorithm v6.23.0 | Memory v8.2
 
 ---
 
@@ -282,7 +282,7 @@ Each subsystem has its own detailed documentation. This section provides orienta
 
 Transitions from CURRENT STATE to IDEAL STATE via verifiable Ideal State Criteria (ISC): Observe -> Think -> Plan -> Build -> Execute -> Verify -> Learn. Supports three execution modes: interactive (human-in-the-loop), loop (autonomous), and optimize (hill-climbing against a metric). The Algorithm is versioned independently and self-improves through accumulated learning signals.
 
-- **Version:** v6.18.0
+- **Version:** v6.23.0
 - **Location:** `LIFEOS/ALGORITHM/` (canonical pointer: `LATEST` → `v6.18.0.md`)
 - **CLI:** `bun LIFEOS/TOOLS/algorithm.ts`
 - **Full doc:** `LIFEOS/DOCUMENTATION/Algorithm/AlgorithmSystem.md`
@@ -361,7 +361,7 @@ Agents default to inheriting the parent model (often Opus). Use the model parame
 
 **Direct editing of configuration files with shadow release for public sanitization.**
 
-Configuration files (`settings.json`, `CLAUDE.md`, `LIFEOS_SYSTEM_PROMPT.md`) are directly edited. `LIFEOS_CONFIG.yaml` remains as a credentials store for private skills. The Shadow Release system (`ShadowRelease.ts`) produces public staging via **containment**: rsync clone with hard exclusions → delete sensitive zones (USER, MEMORY, skills/_*) → overlay fixed public templates → scaffold → run five gates (zone deletion, identity grep, CF ID grep, trufflehog, .env strays).
+Configuration files (`settings.json`, `CLAUDE.md`, `LIFEOS_SYSTEM_PROMPT.md`) are directly edited. `LIFEOS_CONFIG.yaml` remains as a credentials store for private skills. The Shadow Release system (`ShadowRelease.ts`) produces public staging via **containment**: rsync clone with hard exclusions → delete sensitive zones (USER, MEMORY, skills/_*) → overlay fixed public templates → scaffold → run five gates (zone deletion, identity grep, CF ID grep, trufflehog, .env strays). The shipped release is then emitted from that staging tree as the single self-contained `LifeOS/` skill (`EmitSkill.ts`) — the `.claude/` staging clone is an intermediate, not the published artifact.
 
 - **Status:** Active (containment-based since v5; retired filter-walker/reverse-templating)
 - **Location:** `skills/_LIFEOS/TOOLS/ShadowRelease.ts`, `skills/_LIFEOS/RELEASE_TEMPLATES/` (settings.public.json, CLAUDE.public.md, USER/)
@@ -507,8 +507,8 @@ Five states with distinct colors: Inference (purple), Working (orange), Complete
 | `LIFEOS/DOCUMENTATION/LifeOs/LifeOsThesis.md` | **Canonical LifeOS thesis** -- what LifeOS is for, the core loop, LifeOS-MM, RIoT lineage, respark |
 | `LIFEOS/DOCUMENTATION/Tools/Cli.md` | Algorithm CLI (loop/interactive/optimize modes) and Arbol CLI (actions/pipelines) |
 | `LIFEOS/DOCUMENTATION/Tools/CliFirstArchitecture.md` | CLI-First design pattern: build deterministic CLI tools first, then wrap with AI |
-| `LIFEOS/DOCUMENTATION/ISA/IsaSystem.md` | ISA system architecture -- five identities, three-guardrail taxonomy, twelve-section body, six workflows, two homes, subsystem relationships |
-| `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md` | ISA format specification v2.0 -- the single source of truth for every Algorithm run |
+| `LIFEOS/DOCUMENTATION/Isa/IsaSystem.md` | ISA system architecture -- five identities, three-guardrail taxonomy, twelve-section body, six workflows, two homes, subsystem relationships |
+| `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md` | ISA format specification v2.0 -- the single source of truth for every Algorithm run |
 | `LIFEOS/DOCUMENTATION/Tools/Tools.md` | CLI utilities reference: Inference.ts (low/medium/high/max), ActivityParser, and others |
 | `LIFEOS/DOCUMENTATION/Observability/ObservabilitySystem.md` | Full Pulse API reference (~40 endpoints) under "API Reference" section |
 | `LIFEOS/DOCUMENTATION/Work/WorkSystem.md` | Work System architecture — four capture surfaces → private GitHub repo → Pulse + TASKLIST + agent claim, single config under `USER/WORK/` |
@@ -576,7 +576,7 @@ System file inventory by pipeline. When you modify a file, trace its pipeline to
 | **Pulse** | `Pulse/pulse.ts` (port 31337), `Pulse/modules/{observability,hooks,wiki,imessage,telegram,user-index,da,work}.ts`, `Pulse/PULSE.toml`, `Pulse/Observability/src/`, `Pulse/Assistant/module.ts` |
 | **Work System** | Canonical doc: `LIFEOS/DOCUMENTATION/Work/WorkSystem.md`. Four capture surfaces → one private GitHub repo (system of record) → three readers. Single config: `USER/WORK/labels.yml` (canonical label taxonomy, additive — pushed to repo by `skills/_ULWORK/Tools/BootstrapLabels.ts`) + `USER/WORK/config.yaml` (kanban columns, poll cadence, `CAPTURE_NATIVE`/`CAPTURE_SWEEP` switches, project→property map) + `USER/WORK/work_repo.json` (gh-verified privacy attestation). Loader: `hooks/lib/work-config.ts` exposes `repo`, `kanbanColumns`, `captureNative`, `captureSweep`, `projectProperty(project)`. **Capture:** `hooks/ULWorkSync.hook.ts` (SessionEnd — ALGORITHM phase≥execute OR NATIVE-with-artifacts when `CAPTURE_NATIVE=true`, slug-keyed idempotency, label pre-filtering against repo's actual label set) + `hooks/ReminderRouter.hook.ts` (UserPromptSubmit — precision-biased `remind me to`/`research the`/`queue this for` triggers) + `LIFEOS/TOOLS/WorkSweep.ts` (launchd `com.lifeos.worksweep` every 60min via `LIFEOS/TOOLS/InstallWorkSweep.ts` → `~/Library/LaunchAgents/`; four sub-sweeps: untracked-session catch-up, stale-in-progress flagging, project-no-commit-in-14d check, TELOS active-goal-with-no-issue derivation; `--max-create N` safety cap; logs to `MEMORY/OBSERVABILITY/worksweep.jsonl`). **Readers:** `LIFEOS/PULSE/modules/work.ts` (kanban at `/api/work*` with legacy-label aliases + per-card source badge `pai-sync`/`auto-native`/`auto-sweep`/`reminder`/`manual`) + `skills/_ULWORK/Tools/RegenerateTasklist.ts` (auto-rebuilds TASKLIST.md from live issues, `--commit-push` flag, called from sweep) + manual `gh` agent claim flow. Templated — point a different `work_repo.json` at a different private repo and the entire system pivots, zero code changes. |
 | **Skills** | `skills/*/SKILL.md`, `skills/*/Workflows/*.md`, `skills/*/Tools/*.ts`, `USER/CUSTOMIZATIONS/SKILLS/` |
-| **Config** | `settings.json`, `CLAUDE.md`, `LIFEOS_SYSTEM_PROMPT.md` (directly edited) → release tooling clones the live tree, deletes private zones, overlays public templates + USER scaffold into staging, runs gates |
+| **Config** | `settings.json`, `CLAUDE.md`, `LIFEOS_SYSTEM_PROMPT.md` (directly edited) → release tooling clones the live tree, deletes private zones, overlays public templates + USER scaffold into staging, runs gates, then emits the shippable `LifeOS/` skill (`EmitSkill.ts`) from that staging |
 | **Notifications** | `Pulse/pulse.ts` voice handler → ElevenLabs API → `MEMORY/VOICE/voice-events.jsonl` |
 | **Telegram Dynamic Voice** | `Pulse/modules/telegram.ts` per-turn pipeline: `buildPaiContextBlock()` injects `USER/DIGITAL_ASSISTANT/DA_IDENTITY.md` + `USER/PRINCIPAL/PRINCIPAL_IDENTITY.md` + `USER/TELOS/PRINCIPAL_TELOS.md` + "Open Sessions to Resume" from `USER/PROJECTS.md` into SDK system prompt (cached 60s with per-file mtime invalidation) → SDK turn produces text reply streamed via `editMessageText` → `sendVoiceSummary()` fires fire-and-forget after text ships: `summarizeForVoice()` calls `LIFEOS/TOOLS/Inference.ts level: "medium"` (sonnet-tier, 10s outer race, fallback first-sentence) → `synthesizeKaiVoice()` POSTs ElevenLabs `output_format=opus_48000_64` → `bot.api.sendVoice(InputFile)` ships OGG/Opus as a voice-bubble. Voice ID resolved from `settings.json daidentity.voices.main.voiceId` (matches VoiceServer), public ElevenLabs `21m00Tcm4TlvDq8ikWAM` ("Rachel") fallback for fresh installs. 60-minute idle-session boundary: `lastMessageAt`/`threadStartedAt` clear `lastSessionId` and filter `conversationStore.getHistory()` by timestamp so episodic bursts thread together but a fresh post-idle message ships without "Previous conversation:" injection. Useless-fallback guard skips ElevenLabs when fallback summary <6 words against a ≥25-word reply. Channel-separate from CLI `/notify`: VoiceServer untouched. `PULSE/lib/conversation.ts` `getHistory()` returns `ConversationMessage[]` (timestamp field surfaced) — minimal additive change to support the timestamp filter. |
 | **Doc Integrity** | `hooks/DocIntegrity.hook.ts` (Stop) → `hooks/handlers/DocCrossRefIntegrity.ts` + `hooks/handlers/RebuildArchSummary.ts` → `Tools/ArchitectureSummaryGenerator.ts` |

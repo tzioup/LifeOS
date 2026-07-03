@@ -6,7 +6,7 @@ The ISA — Ideal State Artifact — is the universal primitive that holds the a
 
 The companion documents:
 
-- **Format spec** — `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md` — the file-shape contract: frontmatter fields, body section schemas, ID-stability rule, status markers.
+- **Format spec** — `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md` — the file-shape contract: frontmatter fields, body section schemas, ID-stability rule, status markers.
 - **Skill** — `~/.claude/skills/ISA/SKILL.md` — the workflows that generate, refine, score, and merge ISAs (Scaffold, Interview, CheckCompleteness, Reconcile, Seed, Append).
 - **Algorithm doctrine** — `LIFEOS/ALGORITHM/v6.19.0.md` (or LATEST) — the invocation cadence: when each workflow fires across the seven Algorithm phases.
 
@@ -158,7 +158,7 @@ The ISA is the gravitational center the rest of the system orbits — every task
 
 ## Cross-References
 
-- **Format spec (file-shape contract):** `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md`
+- **Format spec (file-shape contract):** `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md`
 - **Skill (workflow implementations):** `~/.claude/skills/ISA/SKILL.md`
 - **Skill canonical example:** `~/.claude/skills/ISA/Examples/canonical-isa.md`
 - **Algorithm doctrine:** `LIFEOS/ALGORITHM/v6.19.0.md` (current); `LIFEOS/ALGORITHM/LATEST` for version pointer

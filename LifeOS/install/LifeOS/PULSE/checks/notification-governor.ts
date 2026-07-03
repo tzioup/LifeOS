@@ -15,7 +15,7 @@
  *   - Per-source auto-suppression: 2 false alerts in 7d → that source suppressed 7d
  *
  * Usage:
- *   bun notification-governor.ts --channel voice --source monitor-band-tours \
+ *   bun notification-governor.ts --channel voice --source monitor-example-a \
  *     --message "Tool is playing at the Fillmore Friday" --priority event
  *
  *   bun notification-governor.ts --status
@@ -33,7 +33,7 @@ import { join, dirname } from "path";
 import { createHash } from "crypto";
 
 const HOME = process.env.HOME || "";
-const LIFEOS_DIR = process.env.LIFEOS_DIR || join(HOME, ".claude", "LifeOS");
+const LIFEOS_DIR = process.env.LIFEOS_DIR || join(HOME, ".claude", "LIFEOS");
 const STATE_FILE = join(LIFEOS_DIR, "PULSE", "state", "notification-governor.json");
 const LOG_FILE = join(LIFEOS_DIR, "MEMORY", "OBSERVABILITY", "notification-governor.jsonl");
 const NOTIFY_URL = "http://localhost:31337/notify";

@@ -268,7 +268,7 @@ This is the canonical list of every directory under `~/.claude/LIFEOS/MEMORY/`. 
 | `RESEARCH/` | core | active | Agent research outputs and OSINT dossiers | Agent task completions, OSINT workflows |
 | `SECURITY/` | core | active | Security audit events (blocks, confirmations, alerts) | SecurityPipeline.hook.ts |
 | `STATE/` | core | active | Ephemeral runtime state (algorithms, sessions, kitty, tab-titles, events.jsonl) | Many hooks; see STATE/ section |
-| `OBSERVABILITY/` | core | active | Structured event/metric JSONL feeds for the Observability pipeline (NOT auto-rotated today; rotation queued with the sensor-loop iteration) | ToolActivityTracker, ToolFailureTracker, ConfigAudit, TeammateIdle, observability-transport, ComputeGap, CostTracker, syslog (Pulse), TooflessDetector, Speedtest |
+| `OBSERVABILITY/` | core | active | Structured event/metric JSONL feeds for the Observability pipeline (NOT auto-rotated today; rotation queued with the sensor-loop iteration) | ToolActivityTracker, ToolFailureTracker, ConfigAudit, TeammateIdle, observability-transport, ComputeGap, CostTracker, syslog (Pulse), HomeSensorDetector, Speedtest |
 | `VOICE/` | core | active | Voice notification audit log (ElevenLabs events) | Pulse pulse.ts voice handler |
 | `RELATIONSHIP/` | core | active | Daily {{PRINCIPAL_NAME}}↔{{DA_NAME}} interaction notes, opinions, reflections | RelationshipMemory.hook.ts, RelationshipReflect, OpinionTracker |
 | `VERIFICATION/` | core | active | Cross-vendor audit findings (Cato, etc.) | CrossVendorAudit |
@@ -489,7 +489,7 @@ An append-only JSONL file where hooks emit structured, typed events alongside th
 ### OBSERVABILITY/ — Structured Telemetry
 
 **What populates it:** Many hooks and tools write `*.jsonl` files here for the Observability pipeline.
-**Content:** Tool activity, tool failures, config changes, teammate events, anthropic call sites, anthropic costs, gap history, session costs, vendor costs, statement spend, UniFi syslog, speedtest, Toofless, perimeter.
+**Content:** Tool activity, tool failures, config changes, teammate events, anthropic call sites, anthropic costs, gap history, session costs, vendor costs, statement spend, UniFi syslog, speedtest, home-sensor, perimeter.
 **Format:** Append-only JSONL, one file per source (e.g. `tool-failures.jsonl`, `anthropic-cost.jsonl`, `config-changes.jsonl`).
 **Purpose:** Single canonical home for structured telemetry consumed by Pulse Observability dashboards.
 
@@ -502,7 +502,7 @@ An append-only JSONL file where hooks emit structured, typed events alongside th
 - `LIFEOS/TOOLS/ComputeGap.ts` → `gap-history.jsonl`
 - `LIFEOS/PULSE/Performance/cost-aggregator.ts` → `session-costs.jsonl`
 - `LIFEOS/PULSE/modules/syslog.ts` → `unifi-syslog.jsonl`
-- `skills/_HOMESECURITY/Tools/TooflessDetector.ts` → `toofless.jsonl`, `perimeter.jsonl`
+- `skills/_HOMESECURITY/Tools/HomeSensorDetector.ts` → `home-sensor.jsonl`, `perimeter.jsonl`
 - `skills/_NETWORK/Tools/Speedtest.ts` → `speedtest.jsonl`
 
 ### VOICE/ — Voice Notification Log

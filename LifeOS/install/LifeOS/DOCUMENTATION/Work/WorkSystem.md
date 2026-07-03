@@ -236,7 +236,7 @@ A new LifeOS user runs `bun ~/.claude/skills/_ULWORK/Tools/SetWorkRepo.ts --boot
 
 ## Cross-references
 
-- ISA spec: `LIFEOS/DOCUMENTATION/ISA/IsaFormat.md`
+- ISA spec: `LIFEOS/DOCUMENTATION/Isa/IsaFormat.md`
 - System/user boundary doctrine: `LIFEOS/DOCUMENTATION/SystemUserBoundary.md`
 - Containment policy: `LIFEOS/DOCUMENTATION/Tools/Containment.md`
 - Pulse system: `LIFEOS/DOCUMENTATION/Pulse/PulseSystem.md`
